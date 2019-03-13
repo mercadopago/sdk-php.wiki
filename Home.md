@@ -1,1 +1,1 @@
-Welcome to the dx-php wiki!
+Welcome to the dx-php (Oficial MercadoPago SDK for PHP) wiki!
