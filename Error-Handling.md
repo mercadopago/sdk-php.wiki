@@ -5,6 +5,7 @@ These methods usually return a detail about the causes of the error each of them
 For this reason these method return a boolean value that tell us if the request has been processed correctly or not, then we will be able to inspect each of the causes or incorrect parameters and show the correct feedback to our users (_Typically errors are due to validation issues_)
 
 ```php
+// ...
 if ($payment->save()) { 
     echo $payment->status; 
 } else {
