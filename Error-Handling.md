@@ -10,6 +10,7 @@ if ($payment->save()) {
     echo $payment->status; 
 } else {
     echo $payment->error; // You can get just a brief error description 
+    // or explore each cause
     foreach($payment->error->causes as $cause) {
         // You may show a custom error message according to our cause error codes.
         echo $cause->code . ' ' . $cause->description; 
