@@ -28,7 +28,7 @@ try {
     // ...
     $payments = MercadoPago\Payment::search($filters);  
 } catch(Exception $e) {
-    $e->getMessage();  // the attribute x is not a possible param
+    $e->getMessage();  // any attribute is not a valid param to search
 }
 ```
 
