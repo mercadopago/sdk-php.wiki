@@ -15,6 +15,7 @@ if ($payment->save()) {
 }
 ```
 
+
 **Using `search()` method:**
 
 In the search escenario we have two posible cases, return an empty array or return an exception because your are trying to search using unsupported params for searching.
@@ -29,6 +30,7 @@ try {
     $e->getMessage();  // the attribute x is not a possible param
 }
 ```
+
 
 **Using `find_by_id()` method:**
 
