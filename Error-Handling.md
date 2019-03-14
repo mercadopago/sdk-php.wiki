@@ -15,6 +15,7 @@ if ($payment->save()) {
 }
 ```
 
+***
 
 **Using `search()` method:**
 
@@ -31,6 +32,7 @@ try {
 }
 ```
 
+***
 
 **Using `find_by_id()` method:**
 
