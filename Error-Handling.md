@@ -39,9 +39,10 @@ try {
 You are going to receive a null value when the resource can't be founded or an exception if you are passing bad params.
 
 ```php
-$payment = MercadoPago\Payment::find_by_id("123456"); 
 
 try {
+    $payment = MercadoPago\Payment::find_by_id("123456"); 
+
     if ($payment == null) {
         // 404 payment not found
     }
@@ -49,4 +50,3 @@ try {
     $e->getMessage();  // Malformed request or API internal error
 }
 ```
-
