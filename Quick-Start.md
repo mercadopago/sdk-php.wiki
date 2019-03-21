@@ -1,75 +1,42 @@
-# Quick Start
+## To start you have to setup your account credentials
 
-First you need to setup your account credentials:
+We have two kind of credentials, Live Credentials and API Credentials. 
 
-**For Basic Checkout**
+- **Live Credentials:** (ClientId + ClientSecret) One shot credentials used to setup an isolated product as Web Checkout (Preference, Payment Button)
+- **API Credentials:** (AccessToken) These credentials should be used to interact with our APIs (Payments, MerchantOrders, Users, Customers & Cards, etc) 
 
+Setting up live credentials: 
 ```php
-$mp = new \MercadoPago\SDK();
-
-$mp::initialize();
-
-$config = $mp::config();
-
-$config->set('CLIENT_ID', 'YOUR_CLIENT_ID');
-$config->set('CLIENT_SECRET', 'YOUR_CLIENT_SECRET');
-$config->set('sandbox_mode', false); // set true to enable sandbox mode.
+MercadoPago\SDK::setClientId("YOUR_CLIENT_ID");
+MercadoPago\SDK::setClientSecret("YOUR_CLIENT_SECRET"); 
+```
+Setting up API Credentials
+```php
+MercadoPago\SDK::setAccessToken("YOUR_ACCESS_TOKEN");
 ```
 
-**For Transparent Checkout**
+### Building a Web Checkout 
 
+1. Setup Live Credentials
 ```php
-$mp = new \MercadoPago\SDK();
-
-$mp::initialize();
-
-$config = $mp::config();
-
-$config->set('ACCESS_TOKEN', 'YOUR_ACCESS_TOKEN');
-$config->set('sandbox_mode', false); // set true to enable sandbox mode.
+MercadoPago\SDK::setClientId("YOUR_CLIENT_ID");
+MercadoPago\SDK::setClientSecret("YOUR_CLIENT_SECRET"); 
 ```
-
-## Creating a preference (button payment)
-
-Code to create a payment button:
+2. Create a Preference 
 
 ```php
 $preference = new \MercadoPago\Preference();
 
 # Building an item
-
 $item = new \MercadoPago\Item();
 $item->id = 'ITEM_ID';
 $item->title = 'ITEM DESCRIPTION';
 $item->quantity = 1;
 $item->unit_price = 112.00
 
-$payer = new \MercadoPago\Payer();
-$payer->name = 'First name'
-$payer->surname = 'Last name'
-$payer->identification = [
-    'type' => 'CPF',
-    'number' => '00011122233',
-];
-$payer->address = [
-    'zip_code' => '96085470',
-    'street_name' => 'Av. Domingos de Almeida',
-    'street_number' => '1763',
-];
-
 $preference->items = array($item);
-$preference->payer = $payer;
-
-$preference->external_reference = 'YOUR-PAYMENT-IDENTIFIER';
-$preference->notification_url = 'YOUR-NOTIFICATION-URL';
-$preference->back_urls = [
-    'success' => 'URL-SUCCESS',
-    'failure' => 'URL-FAILURE',
-    'pending' => 'URL-PENDING',
-];
-
 $preference->save();
 ```
 
-Use the `$preference->init_point` or `$preference->sandbox_init_point` to redirect the user to the payment form.
+3. Use the `$preference->init_point` or `$preference->sandbox_init_point` to redirect the user to the payment form.
 The `$payer` is _optional_.
